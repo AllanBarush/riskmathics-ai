@@ -1,7 +1,6 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Human Operating Systems | RiskMathics AI Academy</title>
 <meta name="description" content="Systems Thinking, decisiones, roles y excelencia para empresas que trabajan con IA. 10 sesiones, 30 horas, presencial en Club de Industriales, CDMX. Inicia 19 de abril de 2027. MXN $65,000 + TAX.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://riskmathics.ai/human-operating-systems/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riskmathics.ai/human-operating-systems/">
@@ -275,6 +274,7 @@ footer a:hover{text-decoration:underline}
   <div class="cta-row">
    <a class="btn btn-a" href="#rm-enroll">Reservar lugar</a>
    <a class="btn btn-b" href="#programa">Ver el programa</a>
+   <a class="btn btn-b" href="folleto.pdf" target="_blank" rel="noopener">Descargar el folleto</a>
   </div>
   <p class="note">Programa autónomo. No requiere cursos previos.</p>
  </div>
@@ -860,7 +860,7 @@ footer a:hover{text-decoration:underline}
  <div style="color:#4DD0C4;letter-spacing:3px;font-size:10.5px;font-weight:500;">INSCRIPCIÓN · CUPO LIMITADO</div>
  <h2 style="font-size:26px;margin:16px 0 0;font-weight:600;line-height:1.25;letter-spacing:.3px;">Asegura tu lugar</h2>
  <div style="width:50px;height:2px;background:#4DD0C4;margin:18px auto;"></div>
- <p style="color:#c2cee0;font-size:15px;margin:0;font-family:'Lora',Georgia,serif;font-style:italic;">Déjanos tus datos y coordinación académica<br>te contacta hoy mismo.</p>
+ <p style="color:#c2cee0;font-size:15px;margin:0;font-family:'Lora',Georgia,serif;font-style:italic;">Déjanos tus datos, verifica tu correo<br>y recibe el folleto completo.</p>
  </div>
  <div style="background:#ffffff;color:#1b2430;border-radius:6px;padding:44px 42px;border:1px solid rgba(255,255,255,.14);box-shadow:0 2px 24px rgba(0,0,0,.16);">
  <form id="rm-lead" onsubmit="return rmSubmit(event)" style="display:grid;gap:22px;">
@@ -934,20 +934,22 @@ footer a:hover{text-decoration:underline}
  <input type="checkbox" name="privacidad" required style="margin-top:2px;width:14px;height:14px;flex:none;cursor:pointer;accent-color:#1b2430;">
  <span>He leído y acepto el <a href="https://riskmathics.com/avisoprivacidad" target="_blank" rel="noopener" style="color:#1b2430;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Aviso de Privacidad</a> y autorizo el tratamiento de mis datos y ser contactado por RiskMathics.</span>
  </label>
- <button type="submit" style="background:#12707E;color:#ffffff;font-weight:600;font-size:13px;letter-spacing:1.8px;text-transform:uppercase;border:none;padding:17px;border-radius:4px;cursor:pointer;font-family:'Poppins',Arial,sans-serif;margin-top:4px;">Quiero informes</button>
+ <button type="submit" style="background:#12707E;color:#ffffff;font-weight:600;font-size:13px;letter-spacing:1.8px;text-transform:uppercase;border:none;padding:17px;border-radius:4px;cursor:pointer;font-family:'Poppins',Arial,sans-serif;margin-top:4px;">Quiero el folleto</button>
  <p style="font-size:10.5px;color:#9aa4b4;margin:0;text-align:center;font-family:'Poppins',Arial,sans-serif;letter-spacing:.4px;">Verificamos tu correo y tu teléfono con un código · Datos protegidos</p>
  </form>
  <div id="rm-verify" style="display:none;"></div>
  <div id="rm-thanks" style="display:none;border:1px solid #b7e4c7;background:#f6fdf9;color:#1b4332;padding:22px;border-radius:6px;font-size:14.5px;font-family:'Lora',Georgia,serif;line-height:1.6;"><b>Listo, recibimos tus datos.</b> En breve se pondrán en contacto contigo de coordinación académica. Saludos cordiales.</div>
  <div style="margin-top:34px;padding-top:28px;border-top:1px solid #edf0f5;text-align:center;">
- <div style="font-size:10px;color:#93A0B4;letter-spacing:2.2px;font-family:'Poppins',Arial,sans-serif;">INVERSIÓN POR PARTICIPANTE</div>
+ <div style="font-size:10px;color:#93A0B4;letter-spacing:2.2px;font-family:'Poppins',Arial,sans-serif;">O INSCRÍBETE Y PAGA DIRECTO</div>
  <div style="font-size:30px;font-weight:300;color:#12707E;margin:14px 0 2px;font-family:'Poppins',Arial,sans-serif;letter-spacing:.5px;">MXN $65,000 <span style="font-size:15px;font-weight:400;color:#9aa4b4;letter-spacing:.5px;">+ TAX</span></div>
  <div style="font-size:11px;color:#9aa4b4;font-family:'Lora',Georgia,serif;font-style:italic;margin-bottom:18px;">MXN $65,000 · 10 sesiones · 30 horas</div>
  <div style="display:grid;gap:10px;">
+ <a id="rm-paypal" href="https://bffdsgvgcvmojobfiuay.supabase.co/functions/v1/paypal-pay?curso=humanoperatingsystems" target="_blank" rel="noopener" style="background:#12707E;color:#ffffff;font-weight:600;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;padding:15px;border-radius:4px;text-decoration:none;white-space:nowrap;font-family:'Poppins',Arial,sans-serif;">Pagar con PayPal</a>
+ <a id="rm-stripe" href="https://buy.stripe.com/dRm5kvdHN4mA4op1AJ2RB1k" target="_blank" rel="noopener" style="background:transparent;border:1.5px solid #12707E;color:#12707E;font-weight:600;font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;padding:14px;border-radius:4px;text-decoration:none;white-space:nowrap;font-family:'Poppins',Arial,sans-serif;">Pagar con tarjeta · Stripe</a>
  </div>
  <p style="font-size:11px;color:#8fa2b8;margin-top:14px;font-family:'Lora',Georgia,serif;font-style:italic;">M&aacute;s de 100,000 profesionales formados en 25 a&ntilde;os &middot; BANXICO, CNBV, AFOREs y la banca de LATAM</p>
-
-<p style="font-size:10px;color:#5c6470;margin-top:16px;font-family:'Poppins',Arial,sans-serif;letter-spacing:.5px;">RiskMathics Financial Institute</p>
+<p style="font-size:10.5px;color:#9aa4b4;margin-top:6px;font-family:'Poppins',Arial,sans-serif;letter-spacing:.4px;">Meses sin intereses disponibles con PayPal</p>
+<p style="font-size:10px;color:#5c6470;margin-top:16px;font-family:'Poppins',Arial,sans-serif;letter-spacing:.5px;">100% seguro · SSL · PayPal Verified · RiskMathics Financial Institute</p>
  </div>
  </div>
  </div>
@@ -987,7 +989,7 @@ footer a:hover{text-decoration:underline}
 <!-- ===== /RM IN-COMPANY ===== -->
 <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.2.1/build/js/intlTelInput.min.js"></script>
 <script>
-const RM_CFG={id:"humanoperatingsystems",folleto:"",paypal:"",stripe:""};
+const RM_CFG={id:"humanoperatingsystems",folleto:"https://riskmathics.ai/human-operating-systems/folleto.pdf",paypal:"https://bffdsgvgcvmojobfiuay.supabase.co/functions/v1/paypal-pay?curso=humanoperatingsystems",stripe:"https://buy.stripe.com/dRm5kvdHN4mA4op1AJ2RB1k"};
 const RM_VURL="https://bffdsgvgcvmojobfiuay.supabase.co/functions/v1/verify-lead";
 const RM_VKEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmZmRzZ3ZnY3Ztb2pvYmZpdWF5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzOTQ0NzQsImV4cCI6MjA5MDk3MDQ3NH0.7VKn7st3POLRTLIXx9Y4gRjXbh8v_BKXblc7vFIVu-U";
 let RM_LEAD=null;var rmIti=null;
