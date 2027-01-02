@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Tu folleto | RiskMathics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#0D1B2A;color:#F4EEE0;font:400 18px/1.6 Lora,Georgia,serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}header{padding:22px 26px}header img{height:30px;width:auto;display:block}main{flex:1;display:flex;align-items:center;padding:10px 26px 90px}main>div{width:100%;max-width:640px;margin:0 auto}h1{font:400 clamp(31px,4.2vw,46px)/1.16 Poppins,Arial,sans-serif;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance;outline:none}p{margin:0 0 26px;color:#C9D1DA;max-width:54ch}p b{color:#F4EEE0;font-weight:600}.f{display:flex;flex-wrap:wrap;gap:14px}.b{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 32px;border-radius:999px;border:1px solid rgba(244,238,224,.34);color:#F4EEE0;text-decoration:none;font:500 16px/1.25 Poppins,Arial,sans-serif;text-align:center;cursor:pointer;background:transparent;transition:border-color .2s,transform .18s}.b.p{background:#F4EEE0;color:#0D1B2A;border-color:transparent}.b::after{content:"";position:absolute;inset:0;background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.34),transparent 70%);opacity:0;transition:opacity .25s}.b:hover::after{opacity:1}.b:hover{border-color:#F4EEE0}.b:active{transform:scale(.985)}.b[disabled]{opacity:.6;cursor:default}.b:focus-visible{outline:2px solid #F4EEE0;outline-offset:4px}[hidden]{display:none!important}@media(max-width:560px){body{font-size:17px}main{align-items:flex-start;padding-top:12vh}.f{display:grid}.b{width:100%}}</style></head>
+<body><header><a id="casa" href="https://www.riskmathics.com/" aria-label="RiskMathics"><img src="logo.png" alt="RiskMathics" width="26" height="30"></a></header>
+<main><div><h1 id="t" tabindex="-1">Tu folleto está listo</h1><p id="d" aria-live="polite">Un momento.</p><div class="f" id="f" hidden></div></div></main>
+<script>
+(function () {
+  "use strict";
+  var API = "https://bffdsgvgcvmojobfiuay.supabase.co/functions/v1/rm-validar", WA = "https://wa.me/525519015763", G = "rm_folleto_abierto";
+  var $ = function (i) { return document.getElementById(i); }, p = (/[?&]p=([^&#]+)/.exec(location.search) || [])[1] || "", guardado = null;
+  try { guardado = JSON.parse(sessionStorage.getItem(G) || "null"); } catch (_) {}
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function segura(u) { return /^https:\/\//.test(u || "") ? u : ""; }
+  function boton(t, u, principal, nueva) { var hace = typeof u === "function", a = document.createElement(hace ? "button" : "a"); a.className = "b" + (principal ? " p" : ""); if (hace) { a.type = "button"; a.addEventListener("click", u); } else a.href = u; a.textContent = t; if (nueva) { a.target = "_blank"; a.rel = "noopener"; } a.addEventListener("pointermove", function (e) { var r = a.getBoundingClientRect(); a.style.setProperty("--x", (e.clientX - r.left) + "px"); a.style.setProperty("--y", (e.clientY - r.top) + "px"); }); return a; }
+  function pinta(t, d, B) { $("t").textContent = t; $("d").innerHTML = d; var f = $("f"); f.innerHTML = ""; B.forEach(function (b) { if (b) f.appendChild(b); }); f.hidden = !B.length; try { $("t").focus({ preventScroll: true }); } catch (_) {} }
+  function galleta(v, wi) { var m = /(?:^|\.)((?:riskmathics\.com|riskmathics\.ai|wealthinstitute\.com\.mx))$/i.exec(location.hostname); document.cookie = (wi ? "rm_ficha_wi" : "rm_ficha") + "=" + v + "; Path=/; Max-Age=7776000; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "") + (m ? "; Domain=." + m[1] : ""); }
+  function listo(r, otra) {
+    var pag = segura(r.pagina), wi = r.clave === "wi"; if (wi) { document.title = "Tu folleto | Private Wealth Management Institute"; $("casa").href = "https://wealthinstitute.com.mx/"; }
+    pinta(otra ? "Aquí está tu folleto" : "Tu folleto está listo", "Es el de <b>" + esc(r.programa || "tu programa") + "</b>.", [boton("Abrir el folleto", r.folleto, 1), pag ? boton("Ver el programa", pag.split("#")[0]) : null, boton("Escribir por WhatsApp", segura(r.whatsapp) || WA, 0, 1)]);
+  }
+  function mal(r) {
+    var u = segura(r && r.url), w = segura(r && r.whatsapp) || WA;
+    if (r && r.clave === "wi") $("casa").href = "https://wealthinstitute.com.mx/";
+    if (!r) return pinta("No hay conexión", "Revisa tu internet e intenta de nuevo.", [boton("Intentar de nuevo", abre, 1), boton("Escribir por WhatsApp", WA, 0, 1)]);
+    if (r.motivo === "sesion") return pinta("Esta liga ya venció", "Las ligas del folleto sirven siete días. Pídelo otra vez y te llega una nueva.", [boton(u ? "Pedirlo otra vez" : "Ver los programas", u || "https://cronograma.riskmathics.com/", 1), boton("Escribir por WhatsApp", w, 0, 1)]);
+    pinta("No pudimos abrir el folleto", esc(r.error || "Intenta de nuevo en unos minutos."), [boton("Intentar de nuevo", abre, 1), boton("Escribir por WhatsApp", w, 0, 1)]);
+  }
+  /* Abrir el folleto confirma el correo, así que lo pide una persona: los filtros de las empresas visitan las ligas solos,
+     y si la página lo hiciera al cargar, darían por bueno un correo que nadie ha visto. */
+  var ocupado = false;
+  function abre(e) {
+    if (ocupado) return; ocupado = true; var b = e && e.currentTarget; if (b) { b.disabled = true; b.textContent = "Abriendo"; }
+    var tm, ac = typeof AbortController !== "undefined" ? new AbortController() : null; if (ac) tm = setTimeout(function () { ac.abort(); }, 25000);
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "abrir", pase: decodeURIComponent(p) }), signal: ac ? ac.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return { motivo: "servidor" }; }); }).catch(function () { return null; })
+      .then(function (r) {
+        clearTimeout(tm); ocupado = false; if (!r || !r.ok) return mal(r);
+        /* ya abrió: la liga es personal y se quita de la barra, para que no se comparta ni quede en el historial */
+        try { history.replaceState(null, "", location.pathname); } catch (_) {}
+        if (/^[0-9a-f]{64}$/.test(r.ficha || "")) galleta(r.ficha, r.clave === "wi");
+        if (!segura(r.folleto)) return pinta("Ya confirmamos tu correo", "Coordinación académica te manda el temario de <b>" + esc(r.programa || "tu programa") + "</b> por ese medio.", [segura(r.pagina) ? boton("Ver el programa", r.pagina.split("#")[0], 1) : null, boton("Escribir por WhatsApp", segura(r.whatsapp) || WA, 0, 1)]);
+        try { sessionStorage.setItem(G, JSON.stringify({ folleto: r.folleto, programa: r.programa, pagina: r.pagina, whatsapp: r.whatsapp, clave: r.clave, hora: Date.now() })); } catch (_) {}
+        listo(r, 1); location.assign(r.folleto);
+      });
+  }
+  if (p) return pinta("Tu folleto está listo", "Ábrelo y con eso confirmas tu correo.", [boton("Abrir el folleto", abre, 1)]);
+  if (guardado && segura(guardado.folleto) && Date.now() - guardado.hora < 20 * 36e5) return listo(guardado, 1);
+  pinta("Abre la liga desde tu correo", "El folleto se abre con la liga que te mandamos. Sirve siete días.", [boton("Ver los programas", "https://cronograma.riskmathics.com/", 1), boton("Escribir por WhatsApp", WA, 0, 1)]);
+})();
+</script></body></html>
